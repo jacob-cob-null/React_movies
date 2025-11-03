@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-title: "Figtree", sans-serif;
+  --font-body: "Red Hat Text", sans-serif;
+}
+@layer components {
+  .title-text {
+    @apply text-white text-6xl text-center font-semibold font-title;
+  }
+  .body-text {
+    @apply text-white text-xl font-light font-body;
+  }
+}
+@layer utilities {
+  .text-grad {
+    @apply bg-gradient-to-r from-blue-400 to-purple-200 bg-clip-text text-transparent;
+  }
+  .body-grad {
+    @apply bg-linear-to-r from-purple-400 via-violet-500 to-indigo-600;
+  }
+}
