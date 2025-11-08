@@ -1,8 +1,10 @@
-export default async function fetchMovies() {
+export default async function fetchMovies(query = "") {
+  const BASE_URL = "https://api.themoviedb.org/3";
   const API_KEY = import.meta.env.VITE_TMDB_KEY;
 
-  const url =
-    "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc";
+  const url = query
+    ? `${BASE_URL}/search/movie?query=${query}`
+    : `${BASE_URL}/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc`;
   const options = {
     method: "GET",
     headers: {
