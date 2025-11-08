@@ -1,6 +1,6 @@
 import React from "react";
 import SearchField from "./assets/components/searchField";
-import All_mov from "./trending-mov";
+import All_mov from "./All_mov";
 import { useState } from "react";
 import { useEffect } from "react";
 import fetchMovies from "./fetchMovies";
@@ -8,13 +8,18 @@ import Hero from "./assets/components/hero";
 
 const App = () => {
   const [movieList, setMovieList] = useState([]);
+  const [topMovies, setTopMovies] = useState([]);
 
   useEffect(() => {
     const loadMovies = async () => {
       const data = await fetchMovies();
-      setMovieList(data.results);
-    };
+      const all = data.results.slice(3);
+      setMovieList(all);
 
+      //get top 3
+      const top = data.results.slice(0, 3);
+      setTopMovies(top);
+    };
     loadMovies();
   }, []);
 
@@ -24,7 +29,8 @@ const App = () => {
       <div className="w-full h-fit flex justify-center items-center mt-10">
         <SearchField />
       </div>
-      <All_mov movie={movieList} />
+      <All_mov movie={topMovies} header={"Top Movies"} />
+      <All_mov movie={movieList} header={"All Movies"} />
     </main>
   );
 };
